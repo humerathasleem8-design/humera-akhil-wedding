@@ -11,7 +11,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300}button,a{font:inherit}
 .music{position:fixed;right:14px;top:14px;z-index:30;border:1px solid #d9c39b;border-radius:24px;background:#f8fbff;color:var(--deep);padding:10px 14px;font-size:11px;letter-spacing:.06em;cursor:pointer;box-shadow:0 4px 16px #4b263018}
 .cover{min-height:100svh;display:grid;place-items:center;padding:28px 20px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#ffffff 0,#edf3fb 70%,#dbe5f2 100%)}
-.frame{width:min(560px,100%);padding:54px 24px;text-align:center;border:1px solid #9aacc5;outline:1px solid #9aacc555;outline-offset:7px;background:#ffffffed;position:relative;z-index:7;box-shadow:0 18px 55px #2038581a;transition:opacity .45s ease,transform .65s ease}
+.cover:after{content:"";position:absolute;inset:18px;border:1px solid #b6a16f;outline:1px solid #b6a16f66;outline-offset:6px;pointer-events:none;z-index:6}.frame{width:min(560px,100%);padding:54px 24px;text-align:center;border:1px solid #b6a16f;outline:1px solid #b6a16f77;outline-offset:7px;background:#ffffffed;position:relative;z-index:7;box-shadow:0 18px 55px #2038581a;transition:opacity .45s ease,transform .65s ease}
 .eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 .cover h1{font:400 clamp(58px,12vw,86px) 'Pinyon Script',cursive;color:var(--deep);margin:24px 0 3px}.cover h2{font:400 16px 'Cormorant Garamond',serif;letter-spacing:.17em;color:var(--ink);margin:0}
 .tag{font:italic 17px 'Cormorant Garamond',serif;color:#647b99;margin:22px 0}
@@ -22,7 +22,13 @@
 .cover.opened .frame{opacity:0;transform:scale(.96);pointer-events:none}.cover.opened .curtain:before{transform:translateX(-101%)}.cover.opened .curtain:after{transform:translateX(101%)}
 .curtain-knot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:2px;height:75%;background:linear-gradient(transparent,#d7b77c,transparent);transition:opacity .4s .5s}
 .cover.opened .curtain-knot{opacity:0}
-main{display:none}main.show{display:block}section{padding:72px 20px;text-align:center}.wrap{max-width:760px;margin:auto}
+main{display:none}main.show{display:block}section{padding:58px 20px;text-align:center;position:relative}
+section .wrap{max-width:760px;margin:auto;position:relative;padding:34px 28px;border:1px solid #b6a16f;outline:1px solid #b6a16f55;outline-offset:6px;background:linear-gradient(145deg,#ffffffb8,#ffffff35)}
+section .wrap:before{content:"✧";position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:0 12px;background:var(--paper);color:var(--gold);font-size:17px}
+.intro .wrap:before,.events .wrap:before{background:#fff}
+.families .wrap:before{background:var(--blush)}
+.countdown-section .wrap:before{background:#e8eef7}
+.name-amp{font-size:.72em;color:var(--gold);padding:0 .08em}
 h2.section-title{font:400 clamp(31px,6vw,43px) 'Cormorant Garamond',serif;color:var(--deep);margin:12px 0 23px}
 .arabic{font-family:'Amiri',serif;font-size:31px;line-height:1.8;color:var(--gold);margin:20px 0 5px}.translation{font:italic 17px 'Cormorant Garamond',serif;line-height:1.8;max-width:570px;margin:25px auto 8px}
 p{font-size:14px;line-height:1.85}.muted{font-size:11px;color:#718198;letter-spacing:.04em}.ornament{color:var(--gold);letter-spacing:.35em;margin:22px 0}
@@ -37,7 +43,11 @@ p{font-size:14px;line-height:1.85}.muted{font-size:11px;color:#718198;letter-spa
 .scratch canvas{position:absolute;z-index:2;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;background:linear-gradient(135deg,#8298b5,#e8eef7);}
 .scratch.revealed canvas{opacity:0;pointer-events:none}.scratch .under{overflow:hidden;justify-content:center;text-align:center}.scratch .under span{display:block}
 .event p{font-size:12px;margin:6px 0}.event .venue-name{margin-top:13px;color:#53657e}.map{display:inline-block;margin-top:10px;text-decoration:none;color:var(--deep);font-size:10px;letter-spacing:.08em;border-bottom:1px solid var(--gold);padding-bottom:3px}
-.end{background:#e8eef7;padding:67px 20px}.end h2{font:400 56px 'Pinyon Script',cursive;color:var(--deep);margin:12px 0}.end .thanks{font:400 29px 'Cormorant Garamond',serif;color:var(--deep)}
+.end{background:#e8eef7;padding:58px 20px;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.end:before{content:"";position:absolute;inset:18px;border:1px solid #b6a16f;outline:1px solid #b6a16f55;outline-offset:6px;pointer-events:none}
+.end h2{font:400 clamp(34px,8vw,54px) 'Pinyon Script',cursive;color:var(--deep);margin:12px 0;white-space:nowrap;line-height:1.25}
+.end .thanks{font:400 29px 'Cormorant Garamond',serif;color:var(--deep);margin-top:4px}
+.end p{font-size:15px;color:#34445a;margin:8px 0 14px}
 .fade{opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s}.fade.visible{opacity:1;transform:none}
 
 .countdown-section{background:#e8eef7}
@@ -45,7 +55,7 @@ p{font-size:14px;line-height:1.85}.muted{font-size:11px;color:#718198;letter-spa
 .countdown-grid div{padding:18px 8px;background:#ffffff;border:1px solid #b9c7da}
 .countdown-grid strong{display:block;font:400 clamp(25px,6vw,38px) 'Cormorant Garamond',serif;color:var(--deep)}
 .countdown-grid span{display:block;margin-top:7px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#718198}
-@media(max-width:650px){section{padding:60px 16px}.people,.event-grid{grid-template-columns:1fr}.event{max-width:430px;width:100%;margin:auto}.scratch{height:150px;max-width:300px}.frame{padding:46px 18px}}
+@media(max-width:650px){section{padding:48px 16px}section .wrap{padding:30px 18px}.people,.event-grid{grid-template-columns:1fr}.event{max-width:430px;width:100%;margin:auto}.scratch{height:150px;max-width:300px}.frame{padding:46px 18px}.end h2{font-size:clamp(31px,8vw,43px);letter-spacing:-.02em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{opacity:1;transform:none;transition:none}.curtain:before,.curtain:after{transition:none}}
 </style>
 </head>
@@ -53,7 +63,7 @@ p{font-size:14px;line-height:1.85}.muted{font-size:11px;color:#718198;letter-spa
 <button class="music" id="music">♫ Play Music</button>
 <audio id="weddingAudio" src="wedding-song.mp3" preload="none" loop playsinline></audio>
 <header class="cover" id="cover"><div class="frame">
-<div class="eyebrow">With the blessings of Allah</div><h1>Humera Thasleem &amp; Mohammed Akhil</h1><h2>Wedding Invitation</h2>
+<div class="eyebrow">With the blessings of Allah</div><h1>Humera <span class="name-amp">&amp;</span> Akhil</h1><h2>Wedding Invitation</h2>
 <div class="tag">A beautiful beginning</div><button class="open" id="open">Touch to open the invitation</button>
 </div><div class="curtain"><div class="curtain-knot"></div></div></header>
 <main id="content">
